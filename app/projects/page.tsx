@@ -1,0 +1,115 @@
+'use client'
+import { useState } from 'react'
+import Image from 'next/image'
+import styles from './projects.module.css'
+
+const projects = [
+  {
+    title: 'Data-Lakshya',
+    desc: 'Full-stack app with dashboard.',
+    tech: ['MERN STACK'],
+    images: [
+      '/projectimg/Data-lakshya/img1.png',
+      '/projectimg/Data-lakshya/img2.png',
+      '/projectimg/Data-lakshya/img3.png',
+      '/projectimg/Data-lakshya/img4.png',
+      '/projectimg/Data-lakshya/img5.png',
+    ],
+  },
+  {
+    title: 'Fruits Import Export',
+    desc: 'Fruits Import Export system.',
+    tech: ['MERN STACK'],
+    images: [
+      '/projectimg/Fruits/img7.png',
+      '/projectimg/Fruits/img1.png',
+      '/projectimg/Fruits/img3.png',
+      '/projectimg/Fruits/img2.png',
+      '/projectimg/Fruits/img4.png',
+      '/projectimg/Fruits/img5.png',
+      '/projectimg/Fruits/img6.png',
+    ],
+  },
+  {
+    title: 'QR Ordering System',
+    desc: 'Hotel QR ordering system.',
+    tech: ['MERN STACK'],
+    images: [
+      '/projectimg/QR/img1.png',
+      '/projectimg/QR/img2.png',
+      '/projectimg/QR/img3.png',
+      '/projectimg/QR/img4.png',
+      '/projectimg/QR/img5.png',
+      '/projectimg/QR/img6.png',
+      '/projectimg/QR/img7.png',
+      '/projectimg/QR/img8.png',
+      '/projectimg/QR/img9.png',
+    ],
+  },
+]
+
+export default function Projects() {
+  return (
+    <div className={styles.page}>
+      <h1 className={styles.title}>
+        My <span>Projects</span>
+      </h1>
+
+      <div className={styles.grid}>
+        {projects.map((p, i) => (
+          <ProjectCard key={i} project={p} />
+        ))}
+      </div>
+    </div>
+  )
+}
+
+/* Card */
+function ProjectCard({ project}) {
+  const [index, setIndex] = useState(0)
+
+  return (
+    <div className={styles.card}>
+
+      <div className={styles.imgBox}>
+        <Image
+          src={project.images[index]}
+          alt={project.title}
+          fill
+          className={styles.img}
+        />
+
+        <button
+          className={styles.nextBtn}
+          onClick={() => setIndex((index + 1) % project.images.length)}
+        >
+          ➡
+        </button>
+      </div>
+
+      <div className={styles.thumbRow}>
+        {project.images.map((img, i) => (
+          <div
+            key={i}
+            className={`${styles.thumb} ${i === index ? styles.active : ''}`}
+            onClick={() => setIndex(i)}
+          >
+            <Image src={img} alt="" fill className={styles.img} />
+          </div>
+        ))}
+      </div>
+
+      <div className={styles.content}>
+        <h2>{project.title}</h2>
+        <p>{project.desc}</p>
+
+        <div className={styles.tech}>
+          {project.tech.map((t) => (
+            <span key={t}>{t}</span>
+          ))}
+        </div>
+      </div>
+
+    </div>
+  )
+}

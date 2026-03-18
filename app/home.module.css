@@ -1,0 +1,161 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 4rem;
+  background: #020617;
+  color: #f0ece4;
+  font-family: "Poppins", monospace;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background */
+.gridBg {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(#1e293b 1px, transparent 1px),
+    linear-gradient(90deg, #1e293b 1px, transparent 1px);
+  background-size: 60px 60px;
+  opacity: 0.25;
+}
+
+.glow {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  right: -100px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: radial-gradient(circle, rgba(232,197,71,0.15), transparent 70%);
+  border-radius: 50%;
+}
+
+/* Content */
+.content {
+  position: relative;
+  z-index: 2;
+  max-width: 750px;
+}
+
+.badge {
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #e8c547;
+  margin-bottom: 2rem;
+}
+
+/* Title */
+.title {
+  font-family: Georgia, serif;
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 2rem;
+}
+
+.subtitle {
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  color: #64748b;
+  display: block;
+}
+
+.name {
+  font-size: clamp(3.5rem, 9vw, 7rem);
+  display: block;
+}
+
+.highlight {
+  color: #e8c547;
+}
+
+.role {
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  color: #64748b;
+  display: block;
+}
+
+.role span {
+  color: #c44569;
+}
+
+/* Description */
+.desc {
+  color: #94a3b8;
+  font-size: 15px;
+  max-width: 480px;
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+
+/* Tech */
+.techRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.tag {
+  padding: 4px 12px;
+  border: 1px solid #e8c547;
+  font-size: 10px;
+  color: #e8c547;
+  border-radius: 4px;
+  transition: 0.3s;
+}
+
+.tag:hover {
+  background: #e8c547;
+  color: #020617;
+}
+
+/* Buttons */
+.btnRow {
+  display: flex;
+  gap: 1rem;
+}
+
+.btnPrimary {
+  padding: 0.75rem 2rem;
+  background: #e8c547;
+  color: #020617;
+  text-decoration: none;
+  font-size: 11px;
+  border-radius: 6px;
+}
+
+.btnOutline {
+  padding: 0.75rem 2rem;
+  border: 1px solid #e8c547;
+  color: #e8c547;
+  text-decoration: none;
+  font-size: 11px;
+  border-radius: 6px;
+}
+
+/* Stats */
+.stats {
+  position: absolute;
+  bottom: 3rem;
+  left: 4rem;
+  display: flex;
+  gap: 3rem;
+}
+
+.statBox {
+  display: flex;
+  flex-direction: column;
+}
+
+.statNum {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.statLabel {
+  font-size: 10px;
+  color: #64748b;
+}

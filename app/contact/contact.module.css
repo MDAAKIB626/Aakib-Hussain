@@ -1,0 +1,185 @@
+.page {
+  min-height: 100vh;
+  padding: 100px 4rem 4rem;
+  background: radial-gradient(circle at top, #0f172a, #020617);
+  color: #f0ece4;
+  font-family: "Poppins", monospace;
+}
+
+/* Header */
+.label {
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #e8c547;
+  margin-bottom: 1rem;
+}
+
+.title {
+  font-family: Georgia, serif;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  margin-bottom: 3rem;
+  line-height: 1.05;
+  text-shadow: 0 0 25px rgba(232, 197, 71, 0.4);
+}
+
+.title em {
+  color: #e8c547;
+}
+
+/* Layout */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 5rem;
+  max-width: 1000px;
+}
+
+/* Info */
+.infoText {
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.9;
+  margin-bottom: 2rem;
+}
+
+.infoItem {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  transition: 0.3s;
+}
+
+.infoItem:hover {
+  transform: translateX(5px);
+}
+
+.infoLabel {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #e8c547;
+}
+
+.infoValue {
+  font-size: 14px;
+}
+
+/* Form Card */
+.card {
+  position: relative;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(15px);
+  padding: 2.5rem;
+  border-radius: 20px;
+  box-shadow: 0 0 60px rgba(0,0,0,0.6);
+  transition: 0.4s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 80px rgba(232, 197, 71, 0.2);
+}
+
+/* Input */
+.input {
+  background: #020617;
+  border: 1px solid #334155;
+  color: #f0ece4;
+  font-size: 14px;
+  padding: 0.8rem 1rem;
+  width: 100%;
+  margin-top: 0.4rem;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.input:focus {
+  border: 1px solid #e8c547;
+  box-shadow: 0 0 10px rgba(232, 197, 71, 0.3);
+}
+
+/* Label */
+.labelText {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+/* Button */
+.button {
+  padding: 1rem;
+  background: linear-gradient(135deg, #e8c547, #facc15);
+  color: #0a0a0a;
+  border: none;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  width: 100%;
+  border-radius: 10px;
+  transition: 0.3s;
+  font-weight: 600;
+}
+
+.button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(232, 197, 71, 0.5);
+}
+
+/* Success */
+.success {
+  text-align: center;
+  padding: 3rem;
+}
+
+.successIcon {
+  width: 60px;
+  height: 60px;
+  border: 2px solid #e8c547;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #e8c547;
+  font-size: 1.5rem;
+  box-shadow: 0 0 20px rgba(232,197,71,0.3);
+}
+
+.successTitle {
+  font-family: Georgia, serif;
+  font-size: 1.6rem;
+  color: #e8c547;
+}
+
+.successText {
+  color: #94a3b8;
+}
+
+/* Form Layout */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .title {
+    font-size: 32px;
+  }
+}
