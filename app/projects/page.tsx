@@ -13,18 +13,7 @@ interface Project {
 
 /* ================= DATA ================= */
 const projects: Project[] = [
-  {
-    title: 'Data-Lakshya',
-    desc: 'Full-stack app with dashboard.',
-    tech: ['MERN STACK'],
-    images: [
-      '/projectimg/data-lakshya/img1.png',
-      '/projectimg/data-lakshya/img2.png',
-      '/projectimg/data-lakshya/img3.png',
-      '/projectimg/data-lakshya/img4.png',
-      '/projectimg/data-lakshya/img5.png',
-    ],
-  },
+ 
   {
     title: 'Fruits Import Export',
     desc: 'Fruits Import Export system.',
@@ -39,6 +28,19 @@ const projects: Project[] = [
       '/projectimg/Fruits/img6.png',
     ],
   },
+   {
+    title: 'Data-Lakshya',
+    desc: 'Full-stack app with dashboard.',
+    tech: ['MERN STACK'],
+    images: [
+      '/projectimg/data-lakshya/img1.png',
+      '/projectimg/data-lakshya/img2.png',
+      '/projectimg/data-lakshya/img3.png',
+      '/projectimg/data-lakshya/img4.png',
+      '/projectimg/data-lakshya/img5.png',
+    ],
+  },
+  
   {
     title: 'QR Ordering System',
     desc: 'Hotel QR ordering system.',
