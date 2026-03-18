@@ -33,11 +33,11 @@ const projects: Project[] = [
     desc: 'Full-stack app with dashboard.',
     tech: ['MERN STACK'],
     images: [
-      '/projectimg/data-lakshya/img1.png',
-      '/projectimg/data-lakshya/img2.png',
-      '/projectimg/data-lakshya/img3.png',
-      '/projectimg/data-lakshya/img4.png',
-      '/projectimg/data-lakshya/img5.png',
+      '/projectimg/datalakshya/img1.png',
+      '/projectimg/datalakshya/img2.png',
+      '/projectimg/datalakshya/img3.png',
+      '/projectimg/datalakshya/img4.png',
+      '/projectimg/datalakshya/img5.png',
     ],
   },
   
