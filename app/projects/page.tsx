@@ -55,6 +55,21 @@ const projects: Project[] = [
       '/projectimg/QR/img9.png',
     ],
   },
+  {
+    title: 'E-Commerace',
+    desc: 'E-Commerace.',
+    tech: ['MERN STACK'],
+    images: [
+      '/projectimg/E-commerace/img1.png',
+        '/projectimg/E-commerace/img2.png',
+      '/projectimg/E-commerace/img3.png',
+        '/projectimg/E-commerace/img4.png',
+    '/projectimg/E-commerace/img5.png',
+        '/projectimg/E-commerace/img6.png',
+        '/projectimg/E-commerace/img7.png',
+        '/projectimg/E-commerace/img8.png',
+    ],
+  },
 ]
 
 /* ================= PAGE ================= */
