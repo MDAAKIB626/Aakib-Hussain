@@ -3,7 +3,16 @@ import { useState } from 'react'
 import Image from 'next/image'
 import styles from './projects.module.css'
 
-const projects = [
+/* ================= TYPES ================= */
+interface Project {
+  title: string
+  desc: string
+  tech: string[]
+  images: string[]
+}
+
+/* ================= DATA ================= */
+const projects: Project[] = [
   {
     title: 'Data-Lakshya',
     desc: 'Full-stack app with dashboard.',
@@ -48,6 +57,7 @@ const projects = [
   },
 ]
 
+/* ================= PAGE ================= */
 export default function Projects() {
   return (
     <div className={styles.page}>
@@ -64,13 +74,14 @@ export default function Projects() {
   )
 }
 
-/* Card */
-function ProjectCard({ project}) {
+/* ================= CARD ================= */
+function ProjectCard({ project }: { project: Project }) {
   const [index, setIndex] = useState(0)
 
   return (
     <div className={styles.card}>
 
+      {/* MAIN IMAGE */}
       <div className={styles.imgBox}>
         <Image
           src={project.images[index]}
@@ -81,12 +92,13 @@ function ProjectCard({ project}) {
 
         <button
           className={styles.nextBtn}
-          onClick={() => setIndex((index + 1) % project.images.length)}
+          onClick={() => setIndex((prev) => (prev + 1) % project.images.length)}
         >
           ➡
         </button>
       </div>
 
+      {/* THUMBNAILS */}
       <div className={styles.thumbRow}>
         {project.images.map((img, i) => (
           <div
@@ -94,18 +106,19 @@ function ProjectCard({ project}) {
             className={`${styles.thumb} ${i === index ? styles.active : ''}`}
             onClick={() => setIndex(i)}
           >
-            <Image src={img} alt="" fill className={styles.img} />
+            <Image src={img} alt="thumbnail" fill className={styles.img} />
           </div>
         ))}
       </div>
 
+      {/* CONTENT */}
       <div className={styles.content}>
         <h2>{project.title}</h2>
         <p>{project.desc}</p>
 
         <div className={styles.tech}>
-          {project.tech.map((t) => (
-            <span key={t}>{t}</span>
+          {project.tech.map((t, i) => (
+            <span key={i}>{t}</span>
           ))}
         </div>
       </div>
