@@ -1,9 +1,13 @@
 'use client'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { useState, useEffect } from 'react'
+import './Navbar.css'
 
 export default function Navbar() {
   const path = usePathname()
+  const [isOpen, setIsOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
 
   const links = [
     { href: '/', label: 'Home' },
@@ -12,59 +16,76 @@ export default function Navbar() {
     { href: '/contact', label: 'Contact' },
   ]
 
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 20)
+    window.addEventListener('scroll', handleScroll)
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  useEffect(() => { setIsOpen(false) }, [path])
+
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? 'hidden' : ''
+    return () => { document.body.style.overflow = '' }
+  }, [isOpen])
+
   return (
-    <nav style={{
-      position: 'fixed', top: 0, left: 0, right: 0,
-      zIndex: 100,
-      display: 'flex',
-      justifyContent: 'space-between',
-      alignItems: 'center',
-      padding: '1.2rem 2.5rem',
-      borderBottom: '1px solid #222',
-      background: 'rgba(10,10,10,0.85)',
-      backdropFilter: 'blur(16px)',
-    }}>
+    <>
+      {isOpen && (
+        <div className="nb__overlay" onClick={() => setIsOpen(false)} />
+      )}
 
-      {/* Logo */}
-      <Link href="/" style={{
-        fontFamily: 'Georgia, serif',
-        fontSize: 'clamp(1rem, 2vw, 1.4rem)',
-        fontStyle: 'italic',
-        color: '#f0ece4',
-        textDecoration: 'none',
-        letterSpacing: '-0.02em',
-        whiteSpace: 'nowrap',
-        flexShrink: 0,
-      }}>
-        Aakib Hussain<span style={{ color: '#e8c547' }}>.</span>
-      </Link>
+      <nav
+        className={`nb${scrolled ? ' nb--scrolled' : ''}`}
+      >
+        <div className="nb__shimmer" />
 
-      {/* Links */}
-      <ul style={{
-        display: 'flex',
-        gap: 'clamp(1rem, 3vw, 2.5rem)',
-        listStyle: 'none',
-        margin: 0,
-        padding: 0,
-      }}>
-        {links.map((link) => (
-          <li key={link.href}>
-            <Link href={link.href} style={{
-              color: path === link.href ? '#e8c547' : '#6b6560',
-              textDecoration: 'none',
-              fontSize: 'clamp(9px, 1.2vw, 11px)',
-              letterSpacing: '0.15em',
-              textTransform: 'uppercase',
-              transition: 'color 0.3s',
-              borderBottom: path === link.href ? '1px solid #e8c547' : '1px solid transparent',
-              paddingBottom: '2px',
-              whiteSpace: 'nowrap',
-            }}>
-              {link.label}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </nav>
+        <div className="nb__inner">
+          <Link href="/" className="nb__logo">
+            Aakib Hussain<span className="nb__logo-dot">.</span>
+          </Link>
+
+          <ul className="nb__links">
+            {links.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className={`nb__link${path === link.href ? ' active' : ''}`}
+                >
+                  {link.label}
+                  <span className="nb__underline" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <button
+            className={`nb__hamburger${isOpen ? ' open' : ''}`}
+            onClick={() => setIsOpen(!isOpen)}
+            aria-label="Toggle menu"
+            aria-expanded={isOpen}
+          >
+            <span /><span /><span />
+          </button>
+        </div>
+
+        <div className={`nb__drawer${isOpen ? ' open' : ''}`}>
+          <ul className="nb__drawer-list">
+            {links.map((link, i) => (
+              <li key={link.href} className="nb__drawer-item">
+                <Link
+                  href={link.href}
+                  className={`nb__drawer-link${path === link.href ? ' active' : ''}`}
+                >
+                  <span className="nb__drawer-num">0{i + 1}</span>
+                  {link.label}
+                  <span className="nb__drawer-arrow">→</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </nav>
+    </>
   )
 }
