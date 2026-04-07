@@ -4,8 +4,8 @@ import Image from 'next/image'
 const skills = [
   { cat: 'Frontend', items: ['HTML5','CSS3','Javascript(ES6)','Bootstrap','React', 'Next.js', 'TypeScript' ] },
   { cat: 'Backend', items: ['Node.js', 'Express',] },
-  { cat: 'Database', items: ['MongoDB','Mongodb Atlas','MY SQL' ] },
-  { cat: 'Tools', items: ['Git', 'Githup', 'Render', 'Vercel','Hostinger','Postman'] },
+  { cat: 'Database', items: ['MongoDB','Mongodb Atlas', ] },
+  { cat: 'Tools', items: ['Git', 'Githup','Postman', 'Render', 'Vercel','Hostinger','GODaddy'] },
 ]
 
 const experience = [
@@ -72,21 +72,21 @@ export default function About() {
           <div className={styles.bioCard}>
             <p className={styles.bioText}>
               Hey! I&apos;m <strong>Aakib</strong>, a passionate full-stack
-              developer from Nashik, Maharashtra.
+              developer from  Maharashtra.
             </p>
             <p className={styles.bioText}>
               I love turning complex problems into elegant, simple solutions
               through clean code and thoughtful design.
             </p>
             <p className={styles.bioText}>
-              Always learning, always building. ☕
+              Always learning, always building. 
             </p>
           </div>
 
           {/* Stats row */}
           <div className={styles.statsRow}>
             {[
-              { num: '10+', label: 'Projects' },
+              { num: '8+', label: 'Projects' },
               { num: '1.5+',  label: 'Years' },
               { num: '5+', label: 'Clients' },
             ].map((s) => (

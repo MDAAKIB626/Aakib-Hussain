@@ -9,6 +9,7 @@ interface Project {
   desc: string
   tech: string[]
   images: string[]
+  
 }
 
 /* ================= DATA ================= */
@@ -17,6 +18,7 @@ const projects: Project[] = [
   {
     title: 'Fruits Import Export',
     desc: 'Fruits Import Export system.',
+   
     tech: ['MERN STACK'],
     images: [
       '/projectimg/Fruits/img7.png',
@@ -26,7 +28,12 @@ const projects: Project[] = [
       '/projectimg/Fruits/img4.png',
       '/projectimg/Fruits/img5.png',
       '/projectimg/Fruits/img6.png',
+        '/projectimg/Fruits/img8.png',
+          '/projectimg/Fruits/img9.png',
+   
     ],
+   
+
   },
    {
     title: 'Data-Lakshya',
@@ -57,19 +64,49 @@ const projects: Project[] = [
       '/projectimg/QR/img9.png',
     ],
   },
-  {
-    title: 'E-Commerace',
-    desc: 'E-Commerace.',
+
+{
+    title: ' College Inspection',
+    desc: 'Inspection.',
     tech: ['MERN STACK'],
     images: [
-      '/projectimg/E-commerace/img1.png',
-        '/projectimg/E-commerace/img2.png',
-      '/projectimg/E-commerace/img3.png',
-        '/projectimg/E-commerace/img4.png',
-    '/projectimg/E-commerace/img5.png',
-        '/projectimg/E-commerace/img6.png',
-        '/projectimg/E-commerace/img7.png',
-        '/projectimg/E-commerace/img8.png',
+      '/projectimg/collegeimg/img1.png',
+        '/projectimg/collegeimg/img2.png',
+      '/projectimg/collegeimg/img3.png',
+        '/projectimg/collegeimg/img4.png',
+    '/projectimg/collegeimg/img5.png',
+        '/projectimg/collegeimg/img6.png',
+        '/projectimg/collegeimg/img7.png',
+        '/projectimg/collegeimg/img8.png',
+    ],
+  },
+ 
+  {
+    title: 'Fruits-Import-Export Host',
+    desc: 'Fruits.',
+    tech: ['MERN STACK'],
+    images: [
+      '/projectimg/fruitshostimg/img1.png',
+        '/projectimg/fruitshostimg/img2.png',
+      '/projectimg/fruitshostimg/img3.png',
+        '/projectimg/fruitshostimg/img4.png',
+        '/projectimg/fruitshostimg/img5.png',
+        '/projectimg/fruitshostimg/img6.png',
+       
+    ],
+  },
+   {
+    title: 'Data-Lakshya Host',
+    desc: 'Data-Lakshya.',
+    tech: ['MERN STACK'],
+    images: [
+      '/projectimg/datalakshyhostimg/img1.png',
+        '/projectimg/datalakshyhostimg/img2.png',
+      '/projectimg/datalakshyhostimg/img3.png',
+        '/projectimg/datalakshyhostimg/img4.png',
+        '/projectimg/datalakshyhostimg/img5.png',
+        '/projectimg/datalakshyhostimg/img6.png',
+       
     ],
   },
 ]
