@@ -1,6 +1,40 @@
 import styles from './about.module.css'
 import Image from 'next/image'
 
+
+
+const academics = [
+  {
+    sem: 'Semester 1',
+    percent: '75%',
+    subjects: [' Maths-1', 'Basic Science & Chemistry', 'Communication Skills ']
+  },
+  {
+    sem: 'Semester 2',
+    percent: '79.78%',
+    subjects: ['C Programming', 'Applied Maths', 'Basic Electrical And Electronic Engineering']
+  },
+  {
+    sem: 'Semester 3',
+    percent: '70.79%',
+    subjects: ['Data Structure Using C', 'DBMS', 'C++','Digital Techniques']
+  },
+  {
+    sem: 'Semester 4',
+    percent: '73.56%',
+    subjects: ['Java', 'EES', 'Microprocessor Programming','DCN']
+  },
+  {
+    sem: 'Semester 5',
+    percent: '82.88%',
+    subjects: ['Operating System', 'Cloud Computing', 'Software Enginnering']
+  },{
+    sem: 'Semester 6',
+    percent: '-%',
+    subjects: ['Management', 'Software Testing', 'ETI','Digital Forensic ']
+  }
+]
+
 const skills = [
   { cat: 'Frontend', items: ['HTML5','CSS3','Javascript(ES6)','Bootstrap','React', 'Next.js', 'TypeScript' ] },
   { cat: 'Backend', items: ['Node.js', 'Express',] },
@@ -52,6 +86,37 @@ export default function About() {
           Developer · Designer · Problem Solver
         </p>
       </div>
+      <br></br>
+      {/* Academic */}
+<div className={styles.section}>
+  <h2 className={styles.sectionTitle}>
+    <span className={styles.sectionLine} />
+    Academic
+  </h2>
+
+  <div className={styles.skillsGrid}>
+    {academics.map((edu, i) => (
+      <div key={i} className={styles.skillGroup}>
+        
+        <div style={{display:'flex', justifyContent:'space-between', alignItems:'center'}}>
+          <span className={styles.skillCat}>{edu.sem}</span>
+          <span className={styles.percentBadge}>{edu.percent}</span>
+        </div>
+
+        <div className={styles.skillTags}>
+          {edu.subjects.map((sub) => (
+            <span key={sub} className={styles.tag}>{sub}</span>
+          ))}
+        </div>
+
+      </div>
+    ))}
+  </div>
+</div>
+<br></br>
+<br></br>
+
+<div className={styles.divider} />
 
       {/* ── Main Grid ── */}
       <div className={styles.grid}>
