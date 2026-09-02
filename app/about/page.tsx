@@ -30,7 +30,7 @@ const academics = [
     subjects: ['Operating System', 'Cloud Computing', 'Software Enginnering']
   },{
     sem: 'Semester 6',
-    percent: '-%',
+    percent: '77.77%',
     subjects: ['Management', 'Software Testing', 'ETI','Digital Forensic ']
   }
 ]
@@ -93,6 +93,7 @@ export default function About() {
     <span className={styles.sectionLine} />
     Academic
   </h2>
+  <h1>Pursing B.Tech From Guru Kashi University  & Diploma Gradute From Msbte</h1>
 
   <div className={styles.skillsGrid}>
     {academics.map((edu, i) => (

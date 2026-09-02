@@ -27,7 +27,7 @@ export default function Home() {
             </span>
 
             <span className={styles.role}>
-              Full-Stack <span>Developer & Aspiring Devops Enginner</span>
+              Full-Stack <span>MERN + Next.js Developer & Aspiring Cloud & Devops Enginner </span>
             </span>
           </h1>
 
