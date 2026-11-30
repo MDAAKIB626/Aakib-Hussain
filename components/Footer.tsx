@@ -93,7 +93,7 @@ export default function Footer() {
           © {currentYear} AAKIB HUSSAIN . All rights reserved.
         </p>
         <p className={styles.madeWith}>
-          Made with <span className={styles.heart}>♥</span> in Nashik Maharasthra
+          Made with <span className={styles.heart}>♥</span> Aakib
         </p>
       </div>
 

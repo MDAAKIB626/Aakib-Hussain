@@ -35,9 +35,7 @@ export default function Navbar() {
         <div className="nb__overlay" onClick={() => setIsOpen(false)} />
       )}
 
-      <nav
-        className={`nb${scrolled ? ' nb--scrolled' : ''}`}
-      >
+      <nav className={`nb${scrolled ? ' nb--scrolled' : ''}${isOpen ? ' nb--open' : ''}`}>
         <div className="nb__shimmer" />
 
         <div className="nb__inner">
@@ -68,24 +66,24 @@ export default function Navbar() {
             <span /><span /><span />
           </button>
         </div>
-
-        <div className={`nb__drawer${isOpen ? ' open' : ''}`}>
-          <ul className="nb__drawer-list">
-            {links.map((link, i) => (
-              <li key={link.href} className="nb__drawer-item">
-                <Link
-                  href={link.href}
-                  className={`nb__drawer-link${path === link.href ? ' active' : ''}`}
-                >
-                  <span className="nb__drawer-num">0{i + 1}</span>
-                  {link.label}
-                  <span className="nb__drawer-arrow">→</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
       </nav>
+
+      <div className={`nb__drawer${isOpen ? ' open' : ''}`}>
+        <ul className="nb__drawer-list">
+          {links.map((link, i) => (
+            <li key={link.href} className="nb__drawer-item">
+              <Link
+                href={link.href}
+                className={`nb__drawer-link${path === link.href ? ' active' : ''}`}
+              >
+                <span className="nb__drawer-num">0{i + 1}</span>
+                {link.label}
+                <span className="nb__drawer-arrow">→</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
     </>
   )
 }

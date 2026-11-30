@@ -65,21 +65,7 @@ const projects: Project[] = [
     ],
   },
 
-{
-    title: ' College Inspection',
-    desc: 'Inspection.',
-    tech: ['MERN STACK'],
-    images: [
-      '/projectimg/collegeimg/img1.png',
-        '/projectimg/collegeimg/img2.png',
-      '/projectimg/collegeimg/img3.png',
-        '/projectimg/collegeimg/img4.png',
-    '/projectimg/collegeimg/img5.png',
-        '/projectimg/collegeimg/img6.png',
-        '/projectimg/collegeimg/img7.png',
-        '/projectimg/collegeimg/img8.png',
-    ],
-  },
+
  
   {
     title: 'Fruits-Import-Export Host',
