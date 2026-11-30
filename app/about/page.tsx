@@ -44,22 +44,22 @@ const stats = [
 
 const startupValue = [
   {
-  
+    icon: '🚀',
     title: 'Fast MVP Delivery',
     desc: 'Get your product in front of users quickly, with a clean scope and regular updates.',
   },
   {
-
+    icon: '📈',
     title: 'Scalable Architecture',
     desc: 'Frontend and backend built so the product can grow from first users to thousands.',
   },
   {
-   
+    icon: '🔁',
     title: 'Iterate With Feedback',
     desc: 'Short build cycles so you can test ideas, learn fast and change direction without rebuilding.',
   },
   {
-   
+    icon: '🛠️',
     title: 'Post-Launch Support',
     desc: 'Bug fixes, small features and deployment help after launch, based on your package.',
   },
